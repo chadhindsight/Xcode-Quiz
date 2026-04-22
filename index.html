@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xcode UI Basics Quiz</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f5f4f0;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: #1a1a18;
+}
+#root {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.header { margin-bottom: 1.5rem; }
+.title { font-size: 22px; font-weight: 500; color: #1a1a18; margin-bottom: 0.75rem; }
+.meta { display: flex; align-items: center; gap: 12px; }
+.q-counter { font-size: 13px; color: #5f5e5a; white-space: nowrap; }
+.progress-track { flex: 1; height: 4px; background: #d3d1c7; border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: #7F77DD; border-radius: 99px; transition: width 0.3s ease; }
+.score-badge { font-size: 12px; font-weight: 500; color: #534AB7; background: #EEEDFE; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+
+.question-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.15);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.question-label { font-size: 11px; font-weight: 500; color: #7F77DD; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.question-text { font-size: 16px; color: #1a1a18; line-height: 1.6; }
+.code-block {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  background: #f5f4f0;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  color: #1a1a18;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1a1a18;
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1.5;
+}
+.option-btn:hover:not(:disabled) { background: #f5f4f0; border-color: rgba(0,0,0,0.4); }
+.option-btn.correct { background: #EAF3DE; border-color: #639922; color: #27500A; }
+.option-btn.wrong { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+.option-btn .opt-prefix { font-weight: 500; margin-right: 8px; color: #888780; }
+.option-btn.correct .opt-prefix, .option-btn.wrong .opt-prefix { color: inherit; }
+.option-code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 4px; }
+
+.feedback { font-size: 13px; margin-top: 10px; min-height: 20px; color: #5f5e5a; }
+.feedback.correct { color: #3B6D11; }
+.feedback.wrong { color: #A32D2D; }
+
+.next-btn {
+  margin-top: 1.25rem;
+  width: 100%;
+  padding: 11px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  background: #7F77DD;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.next-btn:hover { background: #534AB7; }
+
+.result-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.15);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.result-score { font-size: 48px; font-weight: 500; color: #7F77DD; }
+.result-total { font-size: 16px; color: #5f5e5a; margin-top: 4px; margin-bottom: 1.5rem; }
+.result-msg { font-size: 15px; color: #1a1a18; margin-bottom: 1.5rem; }
+.restart-btn {
+  padding: 11px 32px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  background: #7F77DD;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.restart-btn:hover { background: #534AB7; }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #1c1c1a; color: #e8e6e0; }
+  .title { color: #e8e6e0; }
+  .q-counter { color: #888780; }
+  .progress-track { background: #444441; }
+  .question-card, .result-card { background: #2c2c2a; border-color: rgba(255,255,255,0.1); }
+  .question-label { color: #AFA9EC; }
+  .question-text { color: #e8e6e0; }
+  .code-block { background: #1c1c1a; border-color: rgba(255,255,255,0.1); color: #e8e6e0; }
+  .option-btn { background: #2c2c2a; border-color: rgba(255,255,255,0.2); color: #e8e6e0; }
+  .option-btn:hover:not(:disabled) { background: #3a3a38; }
+  .option-btn.correct { background: #173404; border-color: #3B6D11; color: #C0DD97; }
+  .option-btn.wrong { background: #501313; border-color: #A32D2D; color: #F7C1C1; }
+  .option-code { background: rgba(255,255,255,0.1); }
+  .feedback { color: #888780; }
+  .result-score { color: #AFA9EC; }
+  .result-total { color: #888780; }
+  .result-msg { color: #e8e6e0; }
+}
+</style>
+</head>
+<body>
+
+<div id="root">
+  <div class="header">
+    <div class="title">Xcode UI Basics Quiz</div>
+    <div class="meta">
+      <span class="q-counter" id="counter">Question 1 / 20</span>
+      <div class="progress-track"><div class="progress-fill" id="progress" style="width:5%"></div></div>
+      <span class="score-badge" id="score-badge">Score: 0</span>
+    </div>
+  </div>
+  <div id="quiz-area"></div>
+</div>
+
+<script>
+// 20 beginner-level questions about Xcode UI, Canvas, Simulator, Navigation, Inspectors, Console, etc.
+const questions = [
+  {
+    text: "What is Xcode primarily used for?",
+    choices: ["Editing videos", "Building Swift apps on a Mac", "Creating websites", "Managing databases"],
+    answer: 1
+  },
+  {
+    text: "Which tool in Xcode shows a live preview of a single SwiftUI view (without full app flow or animations)?",
+    choices: ["Simulator", "Console", "Canvas", "Debug Navigator"],
+    answer: 2
+  },
+  {
+    text: "What does the Simulator do?",
+    choices: ["Only shows SwiftUI previews", "Runs the full app exactly like a real device", "Debugs memory leaks", "Manages version control"],
+    answer: 1
+  },
+  {
+    text: "Which keyboard shortcut builds and launches your app in the Simulator?",
+    choices: ["Cmd + S", "Cmd + R", "Cmd + B", "Cmd + Shift + R"],
+    answer: 1
+  },
+  {
+    text: "Where do your Swift files live in Xcode?",
+    choices: ["Right panel → inspectors", "Bottom panel → console", "Left panel → file navigator", "Center → code editor"],
+    answer: 2
+  },
+  {
+    text: "Which panel is the main code editor located in?",
+    choices: ["Left panel", "Right panel", "Bottom panel", "Center"],
+    answer: 3
+  },
+  {
+    text: "Where can you find inspectors (like file and attribute inspectors) in Xcode?",
+    choices: ["Left panel", "Right panel", "Top toolbar", "Debug area"],
+    answer: 1
+  },
+  {
+    text: "Where does the output from print() statements appear?",
+    choices: ["Canvas", "File Navigator", "Console (bottom panel)", "Attribute Inspector"],
+    answer: 2
+  },
+  {
+    text: "What is the Canvas primarily used for?",
+    choices: ["Running the full app", "Viewing build errors", "Previewing a single SwiftUI view", "Editing Core Data models"],
+    answer: 2
+  },
+  {
+    text: "If you delete the #Preview code in a SwiftUI file, what happens to the Canvas?",
+    choices: ["It shows a warning but still works", "It duplicates the preview", "The Canvas disappears", "The Simulator stops working"],
+    answer: 2
+  },
+  {
+    text: "Which keyboard shortcut can you use to build and run (Cmd + R) in Xcode?",
+    choices: ["Starts the Simulator", "Opens the Library", "Shows the Console", "Opens the Source Control navigator"],
+    answer: 0
+  },
+  {
+    text: "What does the left panel (Navigator area) contain?",
+    choices: ["Code completion suggestions", "File navigator, search, and debug reports", "Attribute inspectors", "Live preview of views"],
+    answer: 1
+  },
+  {
+    text: "What is the purpose of the right panel (Inspector area)?",
+    choices: ["To write code", "To view file hierarchy", "To adjust attributes, modifiers, and view properties", "To run unit tests"],
+    answer: 2
+  },
+  {
+    text: "In Xcode, what does the 'Run' button (▶️) do?",
+    choices: ["Only compiles the code", "Builds and launches your app in the Simulator", "Opens the Canvas", "Shows the console"],
+    answer: 1
+  },
+  {
+    text: "Where can you find the list of all your project files (like ContentView.swift)?",
+    choices: ["Project Navigator (left panel)", "Attribute Inspector", "Canvas", "Debug Navigator"],
+    answer: 0
+  },
+  {
+    text: "Which Xcode area shows errors, warnings, and print() output?",
+    choices: ["File Navigator", "Library", "Debug area (Console)", "Inspectors"],
+    answer: 2
+  },
+  {
+    text: "What does the 'Project Navigator' let you do?",
+    choices: ["Adjust UI layout", "Browse and manage files in your project", "Change build settings", "Preview SwiftUI views"],
+    answer: 1
+  },
+  {
+    text: "If you want to change a button's color or font in SwiftUI using Xcode, which panel helps you adjust those attributes visually?",
+    choices: ["Console", "File Navigator", "Attributes Inspector (right panel)", "Debug Navigator"],
+    answer: 2
+  },
+  {
+    text: "What happens when you click on an issue in the Issue Navigator?",
+    choices: ["It automatically fixes the code", "It opens the file and highlights the problematic line", "It runs the app", "It shows the Canvas"],
+    answer: 1
+  },
+  {
+    text: "What is the main difference between Canvas and Simulator?",
+    choices: ["Canvas shows full app flow, Simulator shows a single view", "Canvas previews a single SwiftUI view; Simulator runs the full app", "Canvas is for UIKit only", "Simulator doesn't require a Mac"],
+    answer: 1
+  }
+];
+
+const LABELS = ["A", "B", "C", "D"];
+let current = 0, score = 0, answered = false;
+
+function escape(str) {
+  if (!str) return '';
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function isCodeSnippet(text) {
+  // For Xcode UI questions we don't heavily rely on code blocks, but keep same style detection
+  return /Cmd \+ R|#Preview|print\(|SwiftUI|func /.test(text);
+}
+
+function render() {
+  answered = false;
+  const q = questions[current];
+  const pct = Math.round(((current + 1) / questions.length) * 100);
+  document.getElementById("counter").textContent = `Question ${current + 1} / ${questions.length}`;
+  document.getElementById("progress").style.width = Math.max(5, pct) + "%";
+  document.getElementById("score-badge").textContent = `Score: ${score}`;
+  
+  const optionsHtml = q.choices.map((c, i) => {
+    const labelHtml = `<span class="opt-prefix">${LABELS[i]}.</span>`;
+    const isCode = isCodeSnippet(c);
+    let choiceContent = escape(c);
+    if (isCode) {
+      choiceContent = `<span class="option-code">${choiceContent}</span>`;
+    }
+    return `<button class="option-btn" id="opt${i}" onclick="pick(${i})">${labelHtml}${choiceContent}</button>`;
+  }).join("");
+  
+  let questionTextHtml = escape(q.text);
+  if (q.code) {
+    questionTextHtml += `<div class="code-block">${escape(q.code)}</div>`;
+  }
+  
+  const feedbackHtml = `<div class="feedback" id="feedback"></div>`;
+  const nextBtnHtml = `<button class="next-btn" id="nextBtn" style="display:none" onclick="next()">${current + 1 < questions.length ? "Next question" : "See results"}</button>`;
+  
+  document.getElementById("quiz-area").innerHTML = `
+    <div class="question-card">
+      <div class="question-label">Question ${current + 1}</div>
+      <div class="question-text">${questionTextHtml}</div>
+    </div>
+    <div class="options">${optionsHtml}</div>
+    ${feedbackHtml}
+    ${nextBtnHtml}
+  `;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const allOptions = document.querySelectorAll(".option-btn");
+  allOptions.forEach(btn => btn.disabled = true);
+  const fb = document.getElementById("feedback");
+  
+  if (i === q.answer) {
+    score++;
+    document.getElementById("opt" + i).classList.add("correct");
+    fb.textContent = "✅ Correct!";
+    fb.className = "feedback correct";
+  } else {
+    document.getElementById("opt" + i).classList.add("wrong");
+    const correctBtn = document.getElementById("opt" + q.answer);
+    if (correctBtn) correctBtn.classList.add("correct");
+    fb.textContent = `❌ Incorrect. The correct answer is ${LABELS[q.answer]}.`;
+    fb.className = "feedback wrong";
+  }
+  document.getElementById("score-badge").textContent = `Score: ${score}`;
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+function next() {
+  current++;
+  if (current < questions.length) {
+    render();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("counter").textContent = "Complete";
+  document.getElementById("progress").style.width = "100%";
+  document.getElementById("score-badge").textContent = `Score: ${score}`;
+  const pct = Math.round((score / questions.length) * 100);
+  let msg = "";
+  if (pct >= 80) {
+    msg = "Great work! You know your Xcode UI basics well. Ready to build apps!";
+  } else if (pct >= 50) {
+    msg = "Good start! Review the navigators, Canvas vs Simulator, and console to level up.";
+  } else {
+    msg = "Keep practicing — spend time exploring Xcode's panels, shortcuts, and preview tools.";
+  }
+  document.getElementById("quiz-area").innerHTML = `
+    <div class="result-card">
+      <div class="result-score">${score}/${questions.length}</div>
+      <div class="result-total">${pct}% correct</div>
+      <div class="result-msg">${msg}</div>
+      <button class="restart-btn" onclick="restart()">Restart quiz</button>
+    </div>
+  `;
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  answered = false;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
