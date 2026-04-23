@@ -152,95 +152,158 @@ body {
 <script>
 // 20 beginner-level questions about Xcode UI, Canvas, Simulator, Navigation, Inspectors, Console, etc.
 const questions = [
+  // XCODE BASICS
   {
     text: "What is Xcode primarily used for?",
-    choices: ["Editing videos", "Building Swift apps on a Mac", "Creating websites", "Managing databases"],
-    answer: 1
-  },
-  {
-    text: "Which tool in Xcode shows a live preview of a single SwiftUI view (without full app flow or animations)?",
-    choices: ["Simulator", "Console", "Canvas", "Debug Navigator"],
+    choices: ["Managing databases", "Creating websites", "Building Swift apps on a Mac", "Editing videos"],
     answer: 2
   },
-  {
-    text: "What does the Simulator do?",
-    choices: ["Only shows SwiftUI previews", "Runs the full app like a real device", "Debugs memory leaks", "Manages version control"],
-    answer: 1
-  },
-  {
-    text: "Which keyboard shortcut builds and launches your app in the Simulator?",
-    choices: ["Cmd + S", "Cmd + R", "Cmd + B", "Cmd + Shift + R"],
-    answer: 1
-  },
+
+  // XCODE LAYOUT
   {
     text: "Where do your Swift files live in Xcode?",
-    choices: ["Right panel → inspectors", "Bottom panel → console", "Left panel → file navigator", "Center → code editor"],
-    answer: 2
+    choices: ["Center → code editor", "Left panel → file navigator", "Right panel → inspectors", "Bottom panel → console"],
+    answer: 1
   },
   {
     text: "Which panel is the main code editor located in?",
-    choices: ["Left panel", "Right panel", "Bottom panel", "Center"],
-    answer: 3
+    choices: ["Center", "Left panel", "Bottom panel", "Right panel"],
+    answer: 0
   },
   {
     text: "Where can you find inspectors (like file and attribute inspectors) in Xcode?",
-    choices: ["Left panel", "Right panel", "Top toolbar", "Debug area"],
-    answer: 1
-  },
-  {
-    text: "Where does the output from print() statements appear?",
-    choices: ["Canvas", "File Navigator", "Console (bottom panel)", "Attribute Inspector"],
-    answer: 2
-  },
-  {
-    text: "What is the Canvas primarily used for?",
-    choices: ["Running the full app", "Viewing build errors", "Previewing a single SwiftUI view", "Editing Core Data models"],
-    answer: 2
-  },
-  {
-    text: "If you delete the #Preview code in a SwiftUI file, what happens to the Canvas?",
-    choices: ["It shows a warning but still works", "It duplicates the preview", "The Canvas will not be shown", "The Simulator stops working"],
+    choices: ["Top toolbar", "Debug area", "Right panel", "Left panel"],
     answer: 2
   },
   {
     text: "What does the left panel (Navigator area) contain?",
-    choices: ["Code completion suggestions", "File navigator, search, and debug reports", "Attribute inspectors", "Live preview of views"],
-    answer: 1
+    choices: ["Attribute inspectors", "Live preview of views", "Code completion suggestions", "File navigator, search, and debug reports"],
+    answer: 3
   },
   {
     text: "What is the purpose of the right panel (Inspector area) in Xcode?",
-    choices: ["To write code", "To view file hierarchy", "To view and edit properties, attributes, and configuration of the selected item", "To run unit tests"],
+    choices: ["To run unit tests", "To write code", "To view file hierarchy", "To view and edit properties, attributes, and configuration of the selected item"],
+    answer: 3
+  },
+  {
+    text: "Where can you find the list of all your project files (like ContentView.swift)?",
+    choices: ["Project Navigator (left panel)", "Canvas", "Debug Navigator", "Attribute Inspector"],
+    answer: 0
+  },
+  {
+    text: "What does the 'Project Navigator' let you do?",
+    choices: ["Preview SwiftUI views", "Adjust UI layout", "Browse and manage files in your project", "Change build settings"],
+    answer: 2
+  },
+  {
+    text: "What happens when you click on an issue in the Issue Navigator?",
+    choices: ["It runs the app", "It shows the Canvas", "It automatically fixes the code", "It opens the file and highlights the problematic line"],
+    answer: 3
+  },
+
+  // ERRORS & OUTPUT
+  {
+    text: "Where can you view syntax errors and warnings in Xcode?",
+    choices: ["Only in the Canvas", "Only in the Inspector panel", "In the code editor and Issue Navigator", "Only in the Console"],
+    answer: 2
+  },
+  {
+    text: "Where does the output from print() statements appear?",
+    choices: ["File Navigator", "Attribute Inspector", "Canvas", "Console (bottom panel)"],
+    answer: 3
+  },
+
+  // RUNNING APPS
+  {
+    text: "What does the Simulator do?",
+    choices: ["Manages version control", "Only shows SwiftUI previews", "Runs the full app like a real device", "Debugs memory leaks"],
+    answer: 2
+  },
+  {
+    text: "Which keyboard shortcut builds and launches your app in the Simulator?",
+    choices: ["Cmd + B", "Cmd + Shift + R", "Cmd + R", "Cmd + S"],
     answer: 2
   },
   {
     text: "In Xcode, what does the 'Run' button (▶️) do?",
-    choices: ["Only compiles the code", "Builds and launches your app in the Simulator", "Opens the Canvas", "Shows the console"],
-    answer: 1
+    choices: ["Opens the Canvas", "Shows the console", "Only compiles the code", "Builds and launches your app in the Simulator"],
+    answer: 3
+  },
+
+  // CANVAS & PREVIEW
+  {
+    text: "Which tool in Xcode shows a live preview of a single SwiftUI view (without full app flow or animations)?",
+    choices: ["Debug Navigator", "Console", "Simulator", "Canvas"],
+    answer: 3
   },
   {
-    text: "Where can you find the list of all your project files (like ContentView.swift)?",
-    choices: ["Project Navigator (left panel)", "Attribute Inspector", "Canvas", "Debug Navigator"],
+    text: "What is the Canvas primarily used for?",
+    choices: ["Previewing a single SwiftUI view", "Running the full app", "Editing Core Data models", "Viewing build errors"],
     answer: 0
   },
   {
-    text: "Which Xcode area shows errors, warnings, and print() output?",
-    choices: ["File Navigator", "Library", "Debug area (Console)", "Inspectors"],
+    text: "What is the main difference between Canvas and Simulator?",
+    choices: ["Canvas previews a single SwiftUI view; Simulator runs the full app", "Canvas shows full app flow, Simulator shows a single view", "Simulator doesn't require a Mac", "Canvas is for UIKit only"],
+    answer: 0
+  },
+  {
+    text: "If you delete the #Preview code in a SwiftUI file, what happens to the Canvas?",
+    choices: ["The Simulator stops working", "The Canvas will not be shown", "It duplicates the preview", "It shows a warning but still works"],
+    answer: 1
+  },
+  {
+    text: "What does the Canvas 'Live Preview (restarts code)' feature do?",
+    choices: ["Shows console output", "Only builds the project once", "Continuously refreshes the preview when code changes", "Runs the full app like the Simulator"],
+    answer: 2
+  },
+
+  // XCODE LIBRARY & SYMBOLS
+  {
+    text: "What is the purpose of the Xcode Library?",
+    choices: ["To debug code", "To manage Git commits", "To store project files", "To browse and insert UI components, modifiers, and symbols"],
+    answer: 3
+  },
+  {
+    text: "What happens when you drag a symbol from the Xcode Library into your code?",
+    choices: ["It opens documentation", "The full Image(systemName:) code is inserted", "It deletes existing code", "Only the symbol name is copied"],
+    answer: 1
+  },
+  {
+    text: "What does tapping a symbol in the Library do?",
+    choices: ["Runs the app", "Adds it to assets", "Types its name into your code", "Deletes it"],
+    answer: 2
+  },
+
+  // SWIFTUI IMAGES
+  {
+    text: "What is Image(systemName:) used for in SwiftUI?",
+    choices: ["Creating custom drawings", "Managing assets", "Displaying SF Symbols", "Loading photos from camera"],
     answer: 2
   },
   {
-    text: "What does the 'Project Navigator' let you do?",
-    choices: ["Adjust UI layout", "Browse and manage files in your project", "Change build settings", "Preview SwiftUI views"],
-    answer: 1
+    text: "What does the .resizable() modifier do to an image in SwiftUI?",
+    choices: ["Adds padding", "Centers the image", "Applies a color", "Allows the image to change size"],
+    answer: 3
   },
   {
-    text: "What happens when you click on an issue in the Issue Navigator?",
-    choices: ["It automatically fixes the code", "It opens the file and highlights the problematic line", "It runs the app", "It shows the Canvas"],
-    answer: 1
+    text: "What does .scaledToFit() do?",
+    choices: ["Crops the image", "Rotates the image", "Keeps the image’s aspect ratio while fitting within available space", "Fills all available space even if distorted"],
+    answer: 2
   },
   {
-    text: "What is the main difference between Canvas and Simulator?",
-    choices: ["Canvas shows full app flow, Simulator shows a single view", "Canvas previews a single SwiftUI view; Simulator runs the full app", "Canvas is for UIKit only", "Simulator doesn't require a Mac"],
-    answer: 1
+    text: "What is the main benefit of using .scaledToFit()?",
+    choices: ["Adds animations", "Improves color rendering", "Prevents distortion and cropping", "Faster performance"],
+    answer: 2
+  },
+  {
+    text: "What can happen if you resize an image without maintaining its aspect ratio?",
+    choices: ["It disappears", "It becomes sharper", "It automatically centers", "It may appear stretched or distorted"],
+    answer: 3
+  },
+  {
+    text: "According to the slides, what should replace .imageScale for better image sizing?",
+    choices: [ ".resizable() and .scaledToFit()", ".foregroundStyle and .font", ".clipShape and .shadow", ".padding and .frame"],
+    answer: 0
   }
 ];
 
